@@ -1,0 +1,61 @@
+# macOS
+.DS_Store
+
+# Editor/IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Cursor/Claude local settings
+.claude/settings.local.json
+
+# .NET build artifacts
+**/bin/
+**/obj/
+**/out/
+*.user
+*.rsuser
+*.suo
+
+# .NET test and coverage outputs
+TestResults/
+*.coverage
+*.coveragexml
+coverage/
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.python-version
+
+# Python virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python tooling caches
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+.tox/
+.nox/
+
+# Packaging/build
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Environment and local config
+.env
+.env.*
+!.env.example
+local.settings.json
+
+# Logs
+*.log

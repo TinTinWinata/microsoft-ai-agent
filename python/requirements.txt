@@ -1,0 +1,7 @@
+python-dotenv
+agent-framework-core
+agent-framework-openai
+agent-framework-devui
+opentelemetry-sdk
+opentelemetry-exporter-otlp
+opentelemetry-instrumentation-httpx

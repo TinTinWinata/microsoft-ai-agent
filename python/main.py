@@ -1,13 +1,14 @@
-"""Python port of MicrosoftAgentPoc/Program.cs using Microsoft Agent Framework for Python."""
-
 from __future__ import annotations
 
 import asyncio
 import logging
 import os
 from datetime import datetime, timezone
+from pathlib import Path
 from typing import Annotated
+from zoneinfo import ZoneInfo
 
+from dotenv import load_dotenv
 from opentelemetry import metrics, trace
 from opentelemetry.instrumentation.httpx import HTTPXClientInstrumentor
 from pydantic import Field
@@ -15,6 +16,8 @@ from pydantic import Field
 from agent_framework import Agent
 from agent_framework.observability import configure_otel_providers
 from agent_framework.openai import OpenAIChatCompletionClient
+
+load_dotenv(Path(__file__).resolve().parent / ".env")
 
 SERVICE_NAME = "MicrosoftAgentPocPython"
 OTLP_ENDPOINT = "http://localhost:4317"
@@ -33,8 +36,6 @@ def get_current_time(
 ) -> str:
     """Get the current time for a given timezone or location."""
     try:
-        from zoneinfo import ZoneInfo
-
         tz = ZoneInfo(location)
         return f"The current time in {location} is {datetime.now(tz):%Y-%m-%d %H:%M:%S}."
     except Exception:
